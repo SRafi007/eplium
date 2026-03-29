@@ -141,7 +141,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
               contactPoint: {
                 '@type': 'ContactPoint',
                 contactType: 'Customer Service',
-                email: 'contact@eplium.com',
+                email: 'support@eplium.com',
+                telephone: '+8801325006699',
                 availableLanguage: ['en'],
               },
               address: {

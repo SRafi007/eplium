@@ -64,41 +64,48 @@ const allPills: InteractivePill[] = [
 // =============================================================================
 
 // Mouse position hook with VERY smooth interpolation
-const useMousePosition = () => {
-  const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 });
+const useMousePosition = (isActive: boolean) => {
   const [smoothPos, setSmoothPos] = useState({ x: 0.5, y: 0.5 });
-  const frameRef = useRef<number | undefined>(undefined);
+  const targetPosRef = useRef({ x: 0.5, y: 0.5 });
+  const frameRef = useRef<number | null>(null);
 
   useEffect(() => {
+    if (!isActive) {
+      return;
+    }
+
+    const supportsFinePointer = window.matchMedia('(pointer: fine)').matches;
+    if (!supportsFinePointer) {
+      return;
+    }
+
     const handleMouseMove = (e: MouseEvent) => {
-      setMousePos({
+      targetPosRef.current = {
         x: e.clientX / window.innerWidth,
         y: e.clientY / window.innerHeight,
-      });
+      };
     };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
-  // Extra smooth interpolation (slower lerp factor)
-  useEffect(() => {
     const lerp = (start: number, end: number, factor: number) =>
       start + (end - start) * factor;
 
     const animate = () => {
       setSmoothPos(prev => ({
-        x: lerp(prev.x, mousePos.x, 0.04), // Even slower for ultra-smooth
-        y: lerp(prev.y, mousePos.y, 0.04),
+        x: lerp(prev.x, targetPosRef.current.x, 0.04),
+        y: lerp(prev.y, targetPosRef.current.y, 0.04),
       }));
       frameRef.current = requestAnimationFrame(animate);
     };
 
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     frameRef.current = requestAnimationFrame(animate);
+
     return () => {
-      if (frameRef.current) cancelAnimationFrame(frameRef.current);
+      window.removeEventListener('mousemove', handleMouseMove);
+      if (frameRef.current !== null) {
+        cancelAnimationFrame(frameRef.current);
+      }
     };
-  }, [mousePos]);
+  }, [isActive]);
 
   return smoothPos;
 };
@@ -208,57 +215,34 @@ const InteractivePillComponent = ({ pill, mousePos, time }: PillProps) => {
   );
 };
 
-// =============================================================================
-// CURSOR GLOW COMPONENT
-// =============================================================================
-
-const CursorGlow = ({ mousePos }: { mousePos: { x: number; y: number } }) => {
-  return (
-    <>
-      {/* Main cursor glow */}
-      <div
-        className="absolute w-[500px] h-[500px] rounded-full pointer-events-none"
-        style={{
-          left: `${mousePos.x * 100}%`,
-          top: `${mousePos.y * 100}%`,
-          transform: 'translate(-50%, -50%)',
-          background: 'radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, rgba(139, 92, 246, 0.03) 40%, transparent 70%)',
-          transition: 'left 0.15s ease-out, top 0.15s ease-out',
-        }}
-      />
-      {/* Secondary glow trail */}
-      <div
-        className="absolute w-[250px] h-[250px] rounded-full pointer-events-none"
-        style={{
-          left: `${mousePos.x * 100}%`,
-          top: `${mousePos.y * 100}%`,
-          transform: 'translate(-50%, -50%)',
-          background: 'radial-gradient(circle, rgba(236, 72, 153, 0.04) 0%, transparent 60%)',
-          transition: 'left 0.2s ease-out, top 0.2s ease-out',
-        }}
-      />
-    </>
-  );
-};
-
-// =============================================================================
-// MAIN COMPONENT
-// =============================================================================
-
 export default function Hero() {
   const [time, setTime] = useState(0);
   const [pulseActive, setPulseActive] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
+  const [isHeroActive, setIsHeroActive] = useState(true);
   const heroRef = useRef<HTMLElement>(null);
-  const mousePos = useMousePosition();
+  const mousePos = useMousePosition(isHeroActive);
 
-  // Mark as mounted after hydration
   useEffect(() => {
-    setIsMounted(true);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsHeroActive(entry.isIntersecting);
+      },
+      { threshold: 0.15 }
+    );
+
+    if (heroRef.current) {
+      observer.observe(heroRef.current);
+    }
+
+    return () => observer.disconnect();
   }, []);
 
   // Slower animation time for floating pills (client-side only to avoid hydration mismatch)
   useEffect(() => {
+    if (!isHeroActive) {
+      return;
+    }
+
     let animFrame: number;
     const startTime = performance.now();
 
@@ -269,10 +253,14 @@ export default function Hero() {
 
     animFrame = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(animFrame);
-  }, []);
+  }, [isHeroActive]);
 
   // System heartbeat pulse
   useEffect(() => {
+    if (!isHeroActive) {
+      return;
+    }
+
     const pulse = () => {
       setPulseActive(true);
       setTimeout(() => setPulseActive(false), 1200);
@@ -280,7 +268,7 @@ export default function Hero() {
 
     const interval = setInterval(pulse, 8000);
     return () => clearInterval(interval);
-  }, []);
+  }, [isHeroActive]);
 
   return (
     <section
@@ -339,19 +327,17 @@ export default function Hero() {
         }}
       />
 
-      {/* Interactive Pills - Desktop Only (render after mount to avoid hydration mismatch) */}
-      {isMounted && (
-        <div className="absolute inset-0 hidden lg:block">
-          {allPills.map((pill) => (
-            <InteractivePillComponent
-              key={pill.id}
-              pill={pill}
-              mousePos={mousePos}
-              time={time}
-            />
-          ))}
-        </div>
-      )}
+      {/* Interactive Pills - Desktop Only */}
+      <div className="absolute inset-0 hidden lg:block">
+        {allPills.map((pill) => (
+          <InteractivePillComponent
+            key={pill.id}
+            pill={pill}
+            mousePos={mousePos}
+            time={time}
+          />
+        ))}
+      </div>
 
       {/* Central Content */}
       <div className="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 text-center">

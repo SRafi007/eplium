@@ -611,6 +611,131 @@ h6 {
 }
 
 /* ==========================================
+   NAVBAR LOGO
+   ========================================== */
+
+@keyframes nav-logo-breathe {
+
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.36;
+  }
+
+  50% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+}
+
+.nav-logo-mark {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03) 45%, rgba(255, 255, 255, 0.01) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 30px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform var(--transition-medium) var(--ease-out),
+    border-color var(--transition-medium) var(--ease-out);
+}
+
+.nav-logo-halo {
+  position: absolute;
+  inset: -35%;
+  border-radius: 9999px;
+  background: radial-gradient(circle,
+      rgba(96, 165, 250, 0.24) 0%,
+      rgba(139, 92, 246, 0.16) 45%,
+      transparent 72%);
+  filter: blur(14px);
+  opacity: 0.5;
+  animation: nav-logo-breathe 6s ease-in-out infinite;
+}
+
+.nav-logo-ring {
+  position: absolute;
+  inset: 4px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.nav-logo-core {
+  position: relative;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #60a5fa 0%, #8b5cf6 100%);
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.03),
+    0 10px 18px rgba(59, 130, 246, 0.22);
+  transition:
+    transform var(--transition-medium) var(--ease-out),
+    box-shadow var(--transition-medium) var(--ease-out);
+}
+
+.nav-logo-sheen {
+  position: absolute;
+  top: -45%;
+  bottom: -45%;
+  left: 44%;
+  width: 36%;
+  background: linear-gradient(180deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.08) 20%,
+      rgba(255, 255, 255, 0.45) 50%,
+      rgba(255, 255, 255, 0.08) 80%,
+      transparent 100%);
+  opacity: 0;
+  transform: translate3d(0, 115%, 0) rotate(22deg);
+  transition:
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 250ms var(--ease-out);
+}
+
+.nav-logo-wordmark {
+  transition:
+    transform var(--transition-medium) var(--ease-out),
+    opacity var(--transition-medium) var(--ease-out);
+}
+
+.group:hover .nav-logo-mark,
+.group:focus-visible .nav-logo-mark {
+  transform: translateY(-1px) scale(1.02);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.group:hover .nav-logo-core,
+.group:focus-visible .nav-logo-core {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 0 5px rgba(255, 255, 255, 0.04),
+    0 12px 24px rgba(99, 102, 241, 0.26);
+}
+
+.group:hover .nav-logo-sheen,
+.group:focus-visible .nav-logo-sheen {
+  opacity: 0.72;
+  transform: translate3d(0, -115%, 0) rotate(22deg);
+}
+
+.group:hover .nav-logo-wordmark,
+.group:focus-visible .nav-logo-wordmark {
+  transform: translateX(1px);
+  opacity: 0.96;
+}
+
+/* ==========================================
    REDUCED MOTION OVERRIDES
    ========================================== */
 
@@ -619,8 +744,16 @@ h6 {
   .animate-spin-slow,
   .animate-float-optimized,
   .animate-pulse-ring,
-  .animate-glow-pulse {
+  .animate-glow-pulse,
+  .nav-logo-halo {
     animation: none !important;
+  }
+
+  .nav-logo-mark,
+  .nav-logo-core,
+  .nav-logo-sheen,
+  .nav-logo-wordmark {
+    transition: none !important;
   }
 
   .gpu-accelerated {

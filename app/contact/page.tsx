@@ -1,18 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import {
   Mail,
   Phone,
   MapPin,
-  Send,
   CheckCircle2,
   AlertCircle,
   Loader2,
-  User,
-  Building2,
-  MessageSquare,
   ArrowRight,
   Linkedin,
   Twitter,
@@ -125,11 +120,11 @@ export default function ContactPage() {
           <span className="text-sm font-medium text-gray-400 tracking-wide uppercase">Contact Us</span>
         </div>
         <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight mb-6">
-          Let's Build Something <br className="hidden sm:block" />
+          Let&apos;s Build Something <br className="hidden sm:block" />
           <span className="text-gray-400">Extraordinary</span>
         </h1>
         <p className="text-lg sm:text-xl text-gray-500 max-w-2xl font-light">
-          Whether you're ready to start a project or just want to explore what's possible with AI.
+          Whether you&apos;re ready to start a project or just want to explore what&apos;s possible with AI.
         </p>
       </section>
 
@@ -143,7 +138,7 @@ export default function ContactPage() {
           <div className="lg:col-span-7">
             <div className="mb-8">
               <h2 className="text-2xl font-medium mb-2">Send a Message</h2>
-              <p className="text-gray-500 text-sm">Fill out the form below and we'll respond within 24 hours.</p>
+              <p className="text-gray-500 text-sm">Fill out the form below and we&apos;ll respond within 24 hours.</p>
             </div>
 
             {/* Success/Error Alert */}
@@ -277,11 +272,17 @@ export default function ContactPage() {
             <div className="space-y-6">
               <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest">Contact</h3>
               <div className="space-y-4">
-                <a href="mailto:contact@naxiflowai.com" className="flex items-center gap-4 text-lg hover:text-blue-400 transition-colors group">
+                <a href="mailto:support@eplium.com" className="flex items-center gap-4 text-lg hover:text-blue-400 transition-colors group">
                   <div className="w-10 h-10 rounded-full bg-[#111] border border-[#333] flex items-center justify-center group-hover:border-blue-500/50">
                     <Mail className="w-4 h-4" />
                   </div>
-                  contact@naxiflowai.com
+                  support@eplium.com
+                </a>
+                <a href="tel:+8801325006699" className="flex items-center gap-4 text-lg hover:text-blue-400 transition-colors group">
+                  <div className="w-10 h-10 rounded-full bg-[#111] border border-[#333] flex items-center justify-center group-hover:border-blue-500/50">
+                    <Phone className="w-4 h-4" />
+                  </div>
+                  +8801325006699
                 </a>
                 <div className="flex items-center gap-4 text-lg text-gray-400">
                   <div className="w-10 h-10 rounded-full bg-[#111] border border-[#333] flex items-center justify-center">
