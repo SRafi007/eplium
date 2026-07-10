@@ -19,6 +19,7 @@ import {
   Zap,
 } from 'lucide-react';
 import Link from 'next/link';
+import InfoSubtitle from '@/components/InfoSubtitle';
 
 // --- Shared Components ---
 
@@ -48,13 +49,13 @@ export default function ServicesPage() {
           <span className="w-2 h-2 rounded-full bg-blue-500"></span>
           <span className="text-sm font-medium text-gray-400 tracking-wide uppercase">What We Do</span>
         </div>
-        <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight mb-6">
+        <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight mb-6 flex flex-col sm:block items-center justify-center">
           Everything You Need to<br className="hidden sm:block" />
-          <span className="text-gray-400"> Build & Grow Online</span>
+          <span className="text-gray-400 inline-flex items-center gap-1">
+            Build & Grow Online
+            <InfoSubtitle content="From a blank idea to a live product with paying customers — Eplium handles web, app, software, and marketing under one roof." />
+          </span>
         </h1>
-        <p className="text-lg sm:text-xl text-gray-500 max-w-2xl font-light">
-          From a blank idea to a live product with paying customers — Eplium handles web, app, software, and marketing under one roof.
-        </p>
       </section>
 
       <SectionDivider />

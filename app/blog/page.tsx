@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { ArrowRight, Calendar, Clock, Mic, Activity, ChevronRight } from 'lucide-react';
 import { blogPosts, BlogPost } from './blogData';
+import InfoSubtitle from '@/components/InfoSubtitle';
 
 // --- Shared Components ---
 
@@ -84,13 +85,13 @@ export default function BlogPage() {
                     <span className="w-2 h-2 rounded-full bg-orange-500"></span>
                     <span className="text-sm font-medium text-gray-400 tracking-wide uppercase">Insights & Updates</span>
                 </div>
-                <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight mb-6">
+                <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight mb-6 flex flex-col sm:block items-center justify-center">
                     The Future of <br className="hidden sm:block" />
-                    <span className="text-gray-400">Conversational AI</span>
+                    <span className="text-gray-400 inline-flex items-center gap-1">
+                        Conversational AI
+                        <InfoSubtitle content="Deep dives into voice technology, autonomous agents, and the evolving landscape of AI communication." />
+                    </span>
                 </h1>
-                <p className="text-lg sm:text-xl text-gray-500 max-w-2xl font-light">
-                    Deep dives into voice technology, autonomous agents, and the evolving landscape of AI communication.
-                </p>
             </section>
 
             <SectionDivider />

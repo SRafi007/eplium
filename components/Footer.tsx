@@ -98,6 +98,13 @@ export default function Footer() {
                 <span>support@eplium.com</span>
               </a>
               <a
+                href="mailto:AsyhaTara@eplium.com"
+                className="flex items-center gap-3 text-secondary hover:text-primary text-sm transition-colors duration-200"
+              >
+                <Mail className="w-4 h-4" />
+                <span>AsyhaTara@eplium.com</span>
+              </a>
+              <a
                 href="tel:+8801325006699"
                 className="flex items-center gap-3 text-secondary hover:text-primary text-sm transition-colors duration-200"
               >

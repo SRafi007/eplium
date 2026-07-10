@@ -14,6 +14,8 @@ import {
 import Link from 'next/link';
 import { portfolioProjects } from './portfolioData';
 
+import InfoSubtitle from '@/components/InfoSubtitle';
+
 // --- Shared Components (Duplicated for standalone consistency) ---
 
 const SectionDivider = () => (
@@ -68,13 +70,13 @@ export default function PortfolioPage() {
           <span className="w-2 h-2 rounded-full bg-purple-500"></span>
           <span className="text-sm font-medium text-gray-400 tracking-wide uppercase">Selected Works</span>
         </div>
-        <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight mb-6">
+        <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight mb-6 flex flex-col sm:block items-center justify-center">
           Innovation in <br className="hidden sm:block" />
-          <span className="text-gray-400">Action</span>
+          <span className="text-gray-400 inline-flex items-center gap-1">
+            Action
+            <InfoSubtitle content="Real-world results delivered through autonomous agents and intelligent infrastructure." />
+          </span>
         </h1>
-        <p className="text-lg sm:text-xl text-gray-500 max-w-2xl font-light">
-          Real-world results delivered through autonomous agents and intelligent infrastructure.
-        </p>
       </section>
 
       <SectionDivider />

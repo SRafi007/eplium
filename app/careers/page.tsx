@@ -11,6 +11,7 @@ import {
     Heart,
     Sparkles
 } from 'lucide-react';
+import InfoSubtitle from '@/components/InfoSubtitle';
 
 const SectionDivider = () => (
     <div className="w-full h-24 sm:h-32 opacity-20"
@@ -75,15 +76,13 @@ export default function CareersPage() {
                     <span className="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
                     <span className="text-sm font-medium text-gray-400 tracking-wide uppercase">We are hiring</span>
                 </div>
-                <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight mb-6">
+                <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight mb-6 flex flex-col sm:block items-center justify-center">
                     Join the <br className="hidden sm:block" />
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-500">
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-500 inline-flex items-center gap-1">
                         Revolution
+                        <InfoSubtitle content="Help us build the autonomous workforce of tomorrow. We're looking for visionaries, not just employees." />
                     </span>
                 </h1>
-                <p className="text-lg sm:text-xl text-gray-500 max-w-2xl font-light">
-                    Help us build the autonomous workforce of tomorrow. We're looking for visionaries, not just employees.
-                </p>
             </section>
 
             <SectionDivider />

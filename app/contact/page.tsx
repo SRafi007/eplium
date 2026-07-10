@@ -19,6 +19,7 @@ import {
   type ValidationError,
 } from '@/services/contactService';
 import type { ServiceType } from '@/lib/supabase/types';
+import InfoSubtitle from '@/components/InfoSubtitle';
 
 // --- Shared Components ---
 
@@ -119,13 +120,13 @@ export default function ContactPage() {
           <span className="w-2 h-2 rounded-full bg-green-500"></span>
           <span className="text-sm font-medium text-gray-400 tracking-wide uppercase">Contact Us</span>
         </div>
-        <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight mb-6">
+        <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight mb-6 flex flex-col sm:block items-center justify-center">
           Let&apos;s Build Something <br className="hidden sm:block" />
-          <span className="text-gray-400">Extraordinary</span>
+          <span className="text-gray-400 inline-flex items-center gap-1">
+            Extraordinary
+            <InfoSubtitle content="Whether you&apos;re ready to start a project or just want to explore what&apos;s possible with AI." />
+          </span>
         </h1>
-        <p className="text-lg sm:text-xl text-gray-500 max-w-2xl font-light">
-          Whether you&apos;re ready to start a project or just want to explore what&apos;s possible with AI.
-        </p>
       </section>
 
       <SectionDivider />
@@ -278,6 +279,12 @@ export default function ContactPage() {
                   </div>
                   support@eplium.com
                 </a>
+                <a href="mailto:AsyhaTara@eplium.com" className="flex items-center gap-4 text-lg hover:text-blue-400 transition-colors group">
+                  <div className="w-10 h-10 rounded-full bg-[#111] border border-[#333] flex items-center justify-center group-hover:border-blue-500/50">
+                    <Mail className="w-4 h-4" />
+                  </div>
+                  AsyhaTara@eplium.com
+                </a>
                 <a href="tel:+8801325006699" className="flex items-center gap-4 text-lg hover:text-blue-400 transition-colors group">
                   <div className="w-10 h-10 rounded-full bg-[#111] border border-[#333] flex items-center justify-center group-hover:border-blue-500/50">
                     <Phone className="w-4 h-4" />
@@ -288,7 +295,13 @@ export default function ContactPage() {
                   <div className="w-10 h-10 rounded-full bg-[#111] border border-[#333] flex items-center justify-center">
                     <MapPin className="w-4 h-4" />
                   </div>
-                  Dhaka, Bangladesh (Global Remote)
+                  Chittagong, Bangladesh
+                </div>
+                <div className="flex items-center gap-4 text-lg text-gray-400">
+                  <div className="w-10 h-10 rounded-full bg-[#111] border border-[#333] flex items-center justify-center">
+                    <MapPin className="w-4 h-4" />
+                  </div>
+                  London, United Kingdom
                 </div>
               </div>
             </div>
