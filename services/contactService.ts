@@ -1,5 +1,5 @@
-import { supabase } from '@/lib/supabase/client';
-import type { ContactMessageInsert, ServiceType } from '@/lib/supabase/types';
+import type { ServiceType } from '@/lib/supabase/types';
+import { submitContactFormAction } from '@/app/actions/contact';
 
 // Form validation types
 export interface ContactFormData {
@@ -110,63 +110,9 @@ export async function submitContactMessage(
   formData: ContactFormData
 ): Promise<SubmitResult> {
   try {
-    // Validate form data
-    const validationErrors = validateContactForm(formData);
-    if (validationErrors.length > 0) {
-      return {
-        success: false,
-        validationErrors,
-        error: 'Please fix the validation errors',
-      };
-    }
-
-    // Prepare data for insertion
-    const insertData: ContactMessageInsert = {
-      name: formData.name.trim(),
-      email: formData.email.trim().toLowerCase(),
-      company: formData.company?.trim() || null,
-      phone: formData.phone?.trim() || null,
-      service_type: formData.serviceType || null,
-      message: formData.message.trim(),
-      metadata: getBrowserMetadata(),
-    };
-
-    // Insert into Supabase
-    console.log('Attempting to insert data:', insertData);
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data, error } = await (supabase as any)
-      .from('contact_messages')
-      .insert(insertData)
-      .select();
-
-    console.log('Supabase response - data:', data);
-    console.log('Supabase response - error:', error);
-
-    if (error) {
-      console.error('Supabase error:', error);
-      console.error('Error code:', error.code);
-      console.error('Error message:', error.message);
-      console.error('Error details:', error.details);
-      console.error('Error hint:', error.hint);
-      return {
-        success: false,
-        error: error.message || 'Failed to submit message. Please try again later.',
-      };
-    }
-
-    if (!data || data.length === 0) {
-      console.error('No data returned from insert');
-      return {
-        success: false,
-        error: 'Message was not saved. Please try again.',
-      };
-    }
-
-    return {
-      success: true,
-      data: data[0],
-    };
+    const metadata = getBrowserMetadata();
+    // Delegate to the Server Action to insert in Supabase and send email via Resend
+    return await submitContactFormAction(formData, metadata);
   } catch (error) {
     console.error('Unexpected error submitting contact form:', error);
     return {
@@ -176,75 +122,3 @@ export async function submitContactMessage(
   }
 }
 
-/**
- * Get all contact messages (for admin use - requires authentication)
- */
-export async function getContactMessages() {
-  try {
-    const { data, error } = await supabase
-      .from('contact_messages')
-      .select('*')
-      .order('created_at', { ascending: false });
-
-    if (error) {
-      console.error('Error fetching messages:', error);
-      return { success: false, error: error.message };
-    }
-
-    return { success: true, data };
-  } catch (error) {
-    console.error('Unexpected error fetching messages:', error);
-    return { success: false, error: 'Failed to fetch messages' };
-  }
-}
-
-/**
- * Update message status (for admin use - requires authentication)
- */
-export async function updateMessageStatus(
-  messageId: string,
-  status: 'new' | 'read' | 'replied' | 'archived'
-) {
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data, error } = await (supabase as any)
-      .from('contact_messages')
-      .update({ status })
-      .eq('id', messageId)
-      .select()
-      .single();
-
-    if (error) {
-      console.error('Error updating message status:', error);
-      return { success: false, error: error.message };
-    }
-
-    return { success: true, data };
-  } catch (error) {
-    console.error('Unexpected error updating message status:', error);
-    return { success: false, error: 'Failed to update message status' };
-  }
-}
-
-/**
- * Delete message (for admin use - requires authentication)
- */
-export async function deleteMessage(messageId: string) {
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { error } = await (supabase as any)
-      .from('contact_messages')
-      .delete()
-      .eq('id', messageId);
-
-    if (error) {
-      console.error('Error deleting message:', error);
-      return { success: false, error: error.message };
-    }
-
-    return { success: true };
-  } catch (error) {
-    console.error('Unexpected error deleting message:', error);
-    return { success: false, error: 'Failed to delete message' };
-  }
-}

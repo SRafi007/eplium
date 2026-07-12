@@ -7,18 +7,22 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "test:contact": "tsx tests/test-contact-form.ts"
+    "test:contact": "tsx tests/test-contact-form.ts",
+    "test:email": "tsx tests/test-email.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.81.1",
     "lucide-react": "^0.553.0",
     "next": "^16.1.3",
+    "nodemailer": "^9.0.3",
     "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "react-dom": "^19.2.3",
+    "resend": "^6.17.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/nodemailer": "^8.0.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "autoprefixer": "^10.4.21",
